@@ -1,0 +1,40 @@
+services:
+  mysql:
+    image: mysql:9.6.0
+    container_name: mysql_database
+    environment:
+      MYSQL_ROOT_PASSWORD: "root"
+      MYSQL_DATABASE: "cctdatabase"
+      MYSQL_USER: "admin"
+      MYSQL_PASSWORD: "123"
+      TZ: "Europe/Dublin"
+    ports:
+      - "3306:3306"
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --sql-mode=STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
+      - --max_connections=300
+      - --innodb_buffer_pool_size=256M
+      - --log_bin_trust_function_creators=1
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - backend
+
+volumes:
+  mysql_data:
+    name: mysql_data
+
+networks:
+  backend:
+    name: backend
+    driver: bridge
+
+# docker compose up -d
+
+# docker compose stop : stop
+# docker compose down : stop and remove containers
+# docker ps : list containers that are running
+# docker ps -a : list all containers that exists
+
