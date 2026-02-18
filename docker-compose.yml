@@ -38,3 +38,4 @@ networks:
 # docker ps : list containers that are running
 # docker ps -a : list all containers that exists
 
+# git init
